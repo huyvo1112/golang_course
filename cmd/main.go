@@ -40,7 +40,7 @@ func main() {
 	handler := healthcheck_handler.NewHealthCheckHandler(service)
 
 	// 5. Initialize engine
-	engine := api.NewEngine(handler, cfg.Port, redisClent)
+	engine := api.NewEngine(handler, cfg.Port, redisClent, cfg.BasePath)
 
 	// 6. Start server
 	if err := engine.Start(); err != nil {

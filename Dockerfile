@@ -6,6 +6,8 @@ WORKDIR /opt/app
 
 COPY . .
 
+RUN go build -o /opt/app/golang_course ./cmd
+
 FROM alpine:3.23.2 AS run
 
 WORKDIR /app
