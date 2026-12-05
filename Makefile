@@ -27,3 +27,24 @@ build: ## Build all packages
 	$(GO) build ./...
 
 check: fmt vet test build ## Run the main quality checks
+
+DOCKER_IMAGE := golang_course:dev
+DOCKER_CONTAINER := golang_course
+
+# Build Docker image
+docker-build:
+	docker build -t $(DOCKER_IMAGE) .
+
+# Run Go application
+docker-run: docker-build
+	-docker rm -f $(DOCKER_CONTAINER)
+	docker run -d \
+		--name $(DOCKER_CONTAINER) \
+		-p 8080:8080 \
+		-e REDIS_ADDR=host.docker.internal:6379 \
+		$(DOCKER_IMAGE)
+
+# Stop Go application
+docker-stop:
+	docker stop $(DOCKER_CONTAINER)
+	docker rm $(DOCKER_CONTAINER)
