@@ -1,0 +1,48 @@
+name: ci-pipeline
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+    tags:
+      - 'v[0-9]+.[0-9]+.[0-9]+'
+
+jobs:
+  ci_pipeline:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+      
+      - name: Set up Go
+        uses: actions/setup-go@v4
+        with:
+          go-version: '1.26'
+      
+      - name: Test
+        run: make test-coverage
+      
+      - name: login Docker
+        if: ${{ github.event_name != 'pull_request'}}
+        uses: docker/login-action@v2
+        with:
+          username: ${{ secrets.DOCKER_USERNAME }}
+          password: ${{ secrets.DOCKER_PASSWORD }}
+
+      - uses: docker/build-push-action@v5
+        if: ${{ github.event_name != 'pull_request'}}
+        id: meta
+        with:
+          image: ${{ secrets.DOCKER_USERNAME }}/golang-course
+          tags: |
+            type=ref,event=tag
+            type=raw,value=latest,enable=${{ github.ref_name == 'main' }}
+      
+      - name : Build and push Docker image
+        uses: docker/build-push-action@v6
+        with: 
+          context: .
+          push: ${{ github.event_name !=  'pull_request' }}
+          tags: ${{ steps.meta.outputs.tags }}

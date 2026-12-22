@@ -4,7 +4,7 @@
         "description": "API for managing bookmark",
         "title": "Bookmark Management API",
         "contact": {},
-        "version": "1.0.0"
+        "version": "1.0.1"
     },
     "basePath": "/",
     "paths": {
@@ -30,6 +30,33 @@
                         "schema": {
                             "type": "string"
                         }
+                    }
+                }
+            }
+        },
+        "/v1/links/redirect/{code}": {
+            "get": {
+                "consumes": [
+                    "application/json"
+                ],
+                "produces": [
+                    "application/json"
+                ],
+                "tags": [
+                    "Links"
+                ],
+                "parameters": [
+                    {
+                        "type": "string",
+                        "description": "Shorten code",
+                        "name": "code",
+                        "in": "path",
+                        "required": true
+                    }
+                ],
+                "responses": {
+                    "302": {
+                        "description": "Found"
                     }
                 }
             }
