@@ -13,7 +13,7 @@ info:
   contact: {}
   description: API for managing bookmark
   title: Bookmark Management API
-  version: 1.0.0
+  version: 1.0.1
 paths:
   /health-check:
     get:
@@ -32,6 +32,23 @@ paths:
       summary: Get Health Check
       tags:
       - health-check
+  /v1/links/redirect/{code}:
+    get:
+      consumes:
+      - application/json
+      parameters:
+      - description: Shorten code
+        in: path
+        name: code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "302":
+          description: Found
+      tags:
+      - Links
   /v1/links/shorten:
     post:
       description: Create Shorten Link
